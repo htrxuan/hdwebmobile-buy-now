@@ -1,8 +1,8 @@
 === HDWebmobile Buy Now ===
 Contributors: htrxuan
 Donate link: https://paypal.me/htrxuan/20
-Tags: woocommerce, buy now, direct checkout, skip cart, conversion
-Requires at least: 6.9
+Tags: buy now, direct checkout, skip cart, one click checkout, quick checkout
+Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.0.0
@@ -10,27 +10,24 @@ Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Skip the cart with a direct Buy Now button -- price and quantity are always computed server-side from the real product, never accepted from the link.
+Add a Buy Now button that skips the cart and goes straight to checkout, with price and quantity always computed on the server from the product.
 
 == Description ==
 
 HDWebmobile Buy Now adds a "Buy Now" button next to Add to Cart on simple products. Clicking it clears the cart, adds exactly that one product, and takes the customer straight to checkout.
-
-= Security by design =
-A common weakness in skip-the-cart tools is building the "buy now" link with the quantity -- and sometimes even a price override -- taken directly from the URL's own query string and used verbatim when adding the item to the cart (CWE-20, Improper Input Validation). A shopper could edit that link to request an unintended quantity or otherwise manipulate the price the cart ended up charging.
-
-This plugin's Buy Now link carries only a product id -- there is no quantity or price parameter in its request handling at all:
-
-* The quantity added to the cart is always the literal number 1, written directly into the code -- there is no variable that could carry a different value in from a link.
-* The price is always whatever WooCommerce's own cart lookup finds for the real product at that moment -- never a value read from the request.
-* For a variable product, a variation id is only ever accepted if it genuinely belongs to the product it's claimed for -- never trusted on its own.
 
 = Key Features =
 * A Buy Now button next to Add to Cart on every simple product
 * Clears the cart first, so checkout total always matches exactly what was clicked
 * Customizable button text
 
-= Limitations (please read before installing) =
+= Technical & Security Highlights =
+* **Nothing to tamper with.** The Buy Now link carries only the product, never a quantity or price. One item is added at its real current price.
+* **Variations checked.** A variation is accepted only if it really belongs to that product.
+* **Block and classic Checkout.** Buy Now adds the product to the cart and sends the shopper to your Checkout page, whichever type it is.
+* **HPOS compatible.** Declared compatible with WooCommerce High-Performance Order Storage. Order data, where used, goes through the WooCommerce order API.
+
+= Scope & Limitations =
 * Simple products only in this version -- variable products need a variation chosen first
 * No quantity selector by design -- always exactly one unit
 
@@ -42,6 +39,20 @@ If it helps your site, please consider [leaving an honest review on WordPress.or
 1. Upload the plugin files to the `/wp-content/plugins/hdwebmobile-buy-now` directory, or install the plugin through the WordPress plugins screen directly.
 2. Activate the plugin through the 'Plugins' screen in WordPress. WooCommerce must already be installed and active.
 3. Go to **WooCommerce > HDWebmobile > Buy Now** to customize the button text.
+
+== Frequently Asked Questions ==
+
+= Does it work with High-Performance Order Storage (HPOS)? =
+Yes. The plugin declares HPOS compatibility and uses the WooCommerce order API, so it works with both HPOS and the older posts-based order storage.
+
+= Does it work with the block-based Cart and Checkout? =
+Yes. Buy Now adds the product to the cart and sends the shopper to your Checkout page, whichever type it is.
+
+= Will it work with my theme? =
+The Buy Now button is added through WooCommerce's standard product-page hooks, so it works with classic themes and with block themes that use WooCommerce's product templates. If your theme or page builder replaces the product page with its own layout, it may not appear. Ask in the support forum and include your theme name.
+
+= Does it send data to external services? =
+No. It makes no remote requests and includes no tracking. Everything stays on your site.
 
 == How to Use ==
 
